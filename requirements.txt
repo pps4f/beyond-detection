@@ -1,0 +1,8 @@
+# Runtime dependencies for src/train_cnn.py and its default evaluation step.
+torch
+torchvision
+timm
+numpy
+pandas
+Pillow
+matplotlib

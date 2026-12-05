@@ -1,0 +1,170 @@
+{
+  "_readme": "Every detector the evaluation scripts can load (see src/detectors.py for the fields of each kind). Paths are relative to the repo root. Each person edits only their own entries. Entries whose files are missing are skipped by --models all.",
+  "resnet50_sd14": {
+    "owner": "Person 1",
+    "kind": "cnn",
+    "model": "resnet50",
+    "arch": "resnet50",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "results/checkpoints/resnet50_stable_diffusion_v_1_4.pt"
+  },
+  "resnet50_progan": {
+    "owner": "Person 1",
+    "kind": "cnn",
+    "model": "resnet50",
+    "arch": "resnet50",
+    "source": "ProGAN",
+    "checkpoint": "results/checkpoints/resnet50_ProGAN.pt"
+  },
+  "efficientnet_b0_sd14": {
+    "owner": "Person 1",
+    "kind": "cnn",
+    "model": "efficientnet_b0",
+    "arch": "efficientnet_b0",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "results/checkpoints/efficientnet_b0_stable_diffusion_v_1_4.pt"
+  },
+  "efficientnet_b0_progan": {
+    "owner": "Person 1",
+    "kind": "cnn",
+    "model": "efficientnet_b0",
+    "arch": "efficientnet_b0",
+    "source": "ProGAN",
+    "checkpoint": "results/checkpoints/efficientnet_b0_ProGAN.pt"
+  },
+  "clip_linear_sd14": {
+    "owner": "Person 2",
+    "kind": "clip_linear",
+    "model": "clip_vitl14_linear",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/clip_vitl14_linear_stable_diffusion_v_1_4.pkl"
+  },
+  "clip_linear_progan": {
+    "owner": "Person 2",
+    "kind": "clip_linear",
+    "model": "clip_vitl14_linear",
+    "source": "ProGAN",
+    "checkpoint": "checkpoints/clip_vitl14_linear_ProGAN.pkl"
+  },
+  "clip_knn_sd14": {
+    "owner": "Person 2",
+    "kind": "clip_knn",
+    "model": "clip_vitl14_knn5",
+    "source": "stable_diffusion_v_1_4",
+    "k": 5,
+    "features": "features/clip_vitl14.npy",
+    "index": "data/splits.csv"
+  },
+  "clip_knn_progan": {
+    "owner": "Person 2",
+    "kind": "clip_knn",
+    "model": "clip_vitl14_knn5",
+    "source": "ProGAN",
+    "k": 5,
+    "features": "features/clip_vitl14.npy",
+    "index": "data/splits.csv"
+  },
+  "recon_sd14": {
+    "owner": "Person 3",
+    "kind": "recon",
+    "model": "recon_resnet18_pixel_t50",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/recon_resnet18.pt"
+  },
+  "recon_progan": {
+    "owner": "Person 3",
+    "kind": "recon",
+    "model": "recon_resnet18_pixel_t50",
+    "source": "ProGAN",
+    "checkpoint": "checkpoints/recon_resnet18_pixel_t50_ProGAN.pt"
+  },
+  "recon_latent_sd14": {
+    "owner": "Person 3",
+    "kind": "recon",
+    "model": "recon_cnn4_latent_t50",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/recon_cnn4_latent_t50_stable_diffusion_v_1_4.pt"
+  },
+  "recon_latent_progan": {
+    "owner": "Person 3",
+    "kind": "recon",
+    "model": "recon_cnn4_latent_t50",
+    "source": "ProGAN",
+    "checkpoint": "checkpoints/recon_cnn4_latent_t50_ProGAN.pt"
+  },
+  "fusion_sd14": {
+    "owner": "Person 2",
+    "kind": "fusion",
+    "model": "fusion",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/fusion_stable_diffusion_v_1_4.pt",
+    "recon": "recon_sd14"
+  },
+  "fusion_progan": {
+    "owner": "Person 2",
+    "kind": "fusion",
+    "model": "fusion",
+    "source": "ProGAN",
+    "checkpoint": "checkpoints/fusion_ProGAN.pt",
+    "recon": "recon_progan"
+  },
+  "oursplit_resnet50_sd14": {
+    "owner": "test",
+    "kind": "cnn",
+    "model": "oursplit_resnet50",
+    "arch": "resnet50",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/resnet50_sd14.pt"
+  },
+  "oursplit_clip_linear_sd14": {
+    "owner": "test",
+    "kind": "clip_linear",
+    "model": "oursplit_clip_linear",
+    "clip_arch": "ViT-L-14",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/probe_clip_vitl14_sd14.pkl"
+  },
+  "oursplit_clip_knn_sd14": {
+    "owner": "test",
+    "kind": "clip_knn",
+    "model": "oursplit_clip_knn10",
+    "clip_arch": "ViT-L-14",
+    "source": "sd14",
+    "k": 10,
+    "features": "features/clip_vitl14.npy",
+    "index": "features/clip_vitl14_index.csv",
+    "splits": "data/splits.csv"
+  },
+  "clip_mlp_progan": {
+    "owner": "Person 2",
+    "kind": "fusion",
+    "model": "clip_mlp",
+    "source": "ProGAN",
+    "checkpoint": "checkpoints/clip_mlp_ProGAN.pt",
+    "recon": "recon_progan"
+  },
+  "recon_mlp_progan": {
+    "owner": "Person 2",
+    "kind": "fusion",
+    "model": "recon_mlp",
+    "source": "ProGAN",
+    "checkpoint": "checkpoints/recon_mlp_ProGAN.pt",
+    "recon": "recon_progan"
+  },
+  "clip_mlp_sd14": {
+    "owner": "Person 2",
+    "kind": "fusion",
+    "model": "clip_mlp",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/clip_mlp_stable_diffusion_v_1_4.pt",
+    "recon": "recon_sd14"
+  },
+  "recon_mlp_sd14": {
+    "owner": "Person 2",
+    "kind": "fusion",
+    "model": "recon_mlp",
+    "source": "stable_diffusion_v_1_4",
+    "checkpoint": "checkpoints/recon_mlp_stable_diffusion_v_1_4.pt",
+    "recon": "recon_sd14"
+  }
+}

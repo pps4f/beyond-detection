@@ -1,0 +1,21 @@
+# Local datasets and generated artifacts
+/data/**
+!/data/.gitkeep
+!/data/splits.csv
+
+/reports/**
+!/reports/.gitkeep
+*.part
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Generated model artifacts
+/features/
+/checkpoints/
+/results/*
+!/results/cnn_evaluation_v2.csv
+
+AGENTS.md
